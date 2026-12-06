@@ -46,7 +46,7 @@
   </div>
   <div class="container">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: November 2026</p>
+    <p class="updated">Last updated: December 2026</p>
 
     <p><strong>ForkJury&trade;</strong> ("we", "our", or "us") operates the online platform available at forkjury.com (the "Service"). This Privacy Policy explains how we collect, use, store, and protect your information when you use our Service. By creating an account or using the Service, you agree to the practices described in this Policy.</p>
 
@@ -59,7 +59,7 @@
     <ul>
       <li><strong>Account information:</strong> your name, email address, and business name provided during registration, and, if you sign up with an email instead of Google, a password hash (never the password itself). If you turn on two-factor authentication, we also store the secret needed to verify your codes, encrypted.</li>
       <li><strong>OAuth tokens:</strong> access tokens provided by Google and Meta after you explicitly authorize the connection. These tokens are used solely to read and respond to public review data on your behalf.</li>
-      <li><strong>Review data:</strong> public ratings and reviews from your Google Business Profile and Facebook Page that automatically sync with the Service, plus any Yelp reviews you choose to add manually.</li>
+      <li><strong>Review data:</strong> public ratings and reviews from your Google Business Profile and Facebook Page that automatically sync with the Service, plus any Yelp reviews you choose to add manually. For Facebook this means the public recommendations and ratings on your Page: the reviewer's name, the rating or recommendation, the text, the date, and the identifiers Facebook assigns to the reviewer and to the recommendation. We also store the replies you publish through ForkJury (their text, the date and, for Facebook, the identifier of the comment that was posted) so that we can show, edit or remove them for you.</li>
       <li><strong>Usage data:</strong> information about how you interact with our platform, such as features used, response actions taken, and session activity, used exclusively to improve the Service.</li>
       <li><strong>Sign-up source:</strong> if you reach the sign-up page through one of our own labelled links (for example in a social media post or an email from us), we save a short label of that link (such as &ldquo;ig&rdquo;) with your account, only to learn which of our channels brings people to ForkJury. It is a label of our link, not information about you.</li>
       <li><strong>Technical data:</strong> your IP address and basic browser information, which appear in our server logs and are used to keep the Service secure and to detect abuse (for example, repeated failed logins or automated sign-ups).</li>
@@ -90,10 +90,14 @@
     <h2>4. Google, Meta and Yelp Data Usage</h2>
     <p>ForkJury accesses your Google Business Profile and Facebook Page data only after you explicitly grant authorization through each platform's official OAuth flow. We use this access strictly to:</p>
     <ul>
-      <li>Read public customer reviews and ratings associated with your business.</li>
-      <li>Allow you to draft and publish responses to reviews through the platform, and, only if you turn on the optional auto-reply feature, publish AI-written replies to your 4 and 5 star Google reviews on your behalf.</li>
+      <li>Read public customer reviews and ratings associated with your business. For Facebook, that means the public recommendations and ratings on the Page you choose.</li>
+      <li>Allow you to draft and publish responses to reviews through the platform.</li>
+      <li>On Facebook, post your reply as a public comment under the recommendation, from your Page, only when you press &ldquo;Publish to Facebook&rdquo; for that review, or approve an Autopilot draft with &ldquo;Approve &amp; Publish&rdquo;. If you later edit the reply in ForkJury we update that comment, and if you remove the reply we ask Facebook to delete it. ForkJury does not publish anything to Facebook automatically.</li>
+      <li>Only if you turn on the optional auto-reply feature, publish AI-written replies to your 4 and 5 star Google reviews on your behalf. Auto-reply does not apply to Facebook.</li>
     </ul>
     <p>Yelp works differently: ForkJury does not use OAuth or access your Yelp account in any way. You provide your public Yelp business page URL, and any Yelp review content is entered manually by you, nothing is pulled from Yelp automatically. We do not use your Google, Meta, or Yelp data for advertising, profiling, or any purpose beyond providing the core service. Our use of Google APIs strictly complies with the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank">Google API Services User Data Policy</a>, including the Limited Use requirements. You may revoke Google or Facebook platform access at any time through your Google Account settings or Facebook Settings; since Yelp isn't connected via authorization, you can simply remove your Yelp URL and any manually added Yelp reviews from your ForkJury account settings.</p>
+
+    <p>To connect Facebook, ForkJury asks Facebook for these permissions: <strong>pages_show_list</strong> (to list the Pages you manage so you can pick one), <strong>pages_read_user_content</strong> (to read the public recommendations and ratings on that Page), <strong>pages_manage_engagement</strong> (to post, edit and remove the comment replies you choose to publish under those recommendations) and <strong>business_management</strong> (used only to find the Pages you manage, including Pages managed through a Meta Business portfolio). Data we receive from Meta is used only to provide these features and is shared only with the service providers listed in Section 5. When you disconnect Facebook from your ForkJury dashboard, we delete the Facebook access tokens we hold for your account and stop syncing. Reviews already imported stay in your account until you ask us to delete them, and replies already posted on your Facebook Page stay on the Page unless you remove them there.</p>
 
     <p>For accounts on the Business plan, ForkJury may also use the Google Places API to look up publicly available information about your business (such as its rating and review count) and about other restaurants near you, in order to show how your business compares to similar restaurants in your area. This uses the same Google Place identifier already associated with your connected Google Business Profile and does not require any additional authorization. The information we receive about nearby restaurants is limited to publicly available business data (name, rating, and review count) and is not personal information about any individual.</p>
 
@@ -101,9 +105,9 @@
     <p>We do not sell, rent, or share your personal information with third parties for their own purposes. We share data only with trusted service providers who assist in delivering the Service, and only to the extent necessary:</p>
     <ul>
       <li><strong>Polar:</strong> payment processing and subscription management, acting as our Merchant of Record.</li>
-      <li><strong>Anthropic:</strong> AI-powered review response generation and review content analysis (such as identifying frequently mentioned dishes or staff members). Data submitted to Anthropic is subject to their data processing terms and is not used to train their models.</li>
+      <li><strong>Anthropic:</strong> AI-powered review response generation and review content analysis (such as identifying frequently mentioned dishes or staff members). What we send includes the review text, the rating, the reviewer's name and your business name. Data submitted to Anthropic is subject to their data processing terms and is not used to train their models.</li>
       <li><strong>Railway:</strong> cloud infrastructure and database hosting.</li>
-      <li><strong>Resend:</strong> delivery of the emails the Service sends (account verification, password resets, alerts about new or negative reviews, weekly summaries and reports). Alert emails can include the text of a review.</li>
+      <li><strong>Resend:</strong> delivery of the emails the Service sends (account verification, password resets, alerts about new or negative reviews, weekly summaries and reports). Alert emails can include the reviewer's name and the text of a review.</li>
       <li><strong>Cloudflare Turnstile:</strong> a bot-protection check on our sign-up, log-in and password-reset forms. It may process your IP address and technical characteristics of your browser to tell people from automated programs, and we do not use it for advertising.</li>
       <li><strong>Netlify:</strong> hosting of this public website (forkjury.com). They process standard web server data such as IP addresses when you visit these pages.</li>
       <li><strong>Zoho Mail:</strong> our support mailbox. Messages you send to info@forkjury.com are stored there.</li>
@@ -125,7 +129,7 @@
       <li><strong>Access:</strong> request a copy of the personal information we hold about you.</li>
       <li><strong>Correction:</strong> request correction of any inaccurate or incomplete data.</li>
       <li><strong>Deletion:</strong> request permanent deletion of your account and all associated personal data.</li>
-      <li><strong>Revocation:</strong> revoke OAuth access to your Google or Facebook account at any time through those platforms' account settings. (Yelp isn't connected via OAuth, just remove your Yelp URL from your ForkJury account settings.)</li>
+      <li><strong>Revocation:</strong> revoke OAuth access to your Google or Facebook account at any time through those platforms' account settings, or press Disconnect in your ForkJury dashboard. (Yelp isn't connected via OAuth, just remove your Yelp URL from your ForkJury account settings.)</li>
       <li><strong>Portability:</strong> request an export of your review data in a machine-readable format.</li>
     </ul>
     <p>To exercise any of these rights, contact us at <a href="mailto:info@forkjury.com">info@forkjury.com</a>.</p>
