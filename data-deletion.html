@@ -2,18 +2,65 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico">
 <link rel="canonical" href="https://www.forkjury.com/data-deletion">
 <title>Data Deletion Instructions - ForkJury</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-  body { background:#0f172a; color:#e2e8f0; font-family:Arial, sans-serif; max-width:600px; margin:60px auto; padding:0 20px; line-height:1.6; }
-  h1 { color:#f97316; }
-  a { color:#60a5fa; }
-</style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --accent: #E8620A; --accent-soft: #ff9a52; --bg: #0e0c0a; --bg-card: #181512; --border: #2b2621; --border-strong: #3c352e; --text: #f4efe8; --text-secondary: #bfb4a6; --text-muted: #938879; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px; overflow-wrap: break-word; }
+    a { color: var(--accent-soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,154,82,0.4); }
+    a:hover { text-decoration-color: var(--accent-soft); }
+    :focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
+    .nav-outer { position: sticky; top: 0; background: rgba(14,12,10,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0.9rem 1.25rem; max-width: 800px; margin: 0 auto; }
+    .logo { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px; }
+    .logo-icon { width: 30px; height: 30px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1.5px rgba(232,98,10,0.5); }
+    .logo .o { color: var(--accent); } .logo .w { color: var(--text); }
+    .back { font-size: 13.5px; color: var(--text-secondary); text-decoration: none; border: 1px solid var(--border-strong); border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+    .back:hover { color: var(--text); }
+    .container { max-width: 800px; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
+    h1 { font-family: "Fraunces", Georgia, serif; font-size: clamp(32px, 5vw, 46px); font-weight: 600; line-height: 1.1; margin-bottom: 0.75rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.35em; }
+    .updated { font-size: 13px; color: var(--text-muted); margin-bottom: 2rem; }
+    h2 { font-family: "Fraunces", Georgia, serif; font-size: 21px; font-weight: 600; line-height: 1.3; margin: 2.75rem 0 0.9rem; padding-top: 1.75rem; border-top: 1px solid var(--border); color: var(--text); display: flex; align-items: flex-start; gap: 0.55em; }
+    .ic { width: 0.85em; height: 0.85em; flex: none; color: var(--accent); }
+    h2 .ic { margin-top: 0.22em; }
+    p { font-size: 15.5px; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.75; }
+    ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+    li { font-size: 15.5px; color: var(--text-secondary); margin-bottom: 0.6rem; line-height: 1.7; }
+    li::marker { color: var(--accent); }
+    strong { color: var(--text); font-weight: 600; }
+    .highlight { background: var(--bg-card); border: 1px solid rgba(232,98,10,0.3); border-radius: 14px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .highlight p { margin: 0; }
+    footer { text-align: center; padding: 2rem 1.25rem; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); }
+    footer strong { color: var(--text-secondary); }
+    @media (max-width: 600px) { .container { padding: 2.25rem 1.15rem 3.5rem; } h2 { font-size: 19px; } }
+  </style>
 </head>
 <body>
-  <h1>Data Deletion Instructions</h1>
+  <div class="nav-outer">
+    <nav>
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="17" height="17" viewBox="0 0 200 200"><defs><filter id="fo" x="-30%" y="-30%" width="160%" height="160%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feFlood flood-color="#000" flood-opacity="0.7" result="c"/><feComposite in="c" in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#fo)" fill="white"><rect x="41" y="66" width="22" height="34" rx="11"/><rect x="73" y="48" width="22" height="52" rx="11"/><rect x="105" y="28" width="22" height="72" rx="11"/><rect x="137" y="6" width="22" height="94" rx="11"/><rect x="38" y="92" width="124" height="22" rx="11"/><rect x="82" y="100" width="36" height="96" rx="18"/></g></svg>
+        </div>
+        <span><span class="o">Fork</span><span class="w">Jury</span></span>
+      </div>
+      <a href="/" class="back">&larr; Back to home</a>
+    </nav>
+  </div>
+  <div class="container">
+  <h1><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Data Deletion Instructions</span></h1>
   <p>If you would like to delete your personal data and account information from <strong>ForkJury&trade;</strong>, please send an email to <a href="mailto:info@forkjury.com">info@forkjury.com</a> from the email address associated with your account, with the subject line "Data Deletion Request".</p>
   <p>We will process your request and permanently delete your data, including any information obtained through connected platforms such as Google, Facebook, or Yelp, within 30 days of receiving your request.</p>
   <p>If you have any questions about this process, please contact us at the email above.</p>
+  </div>
+  <footer>
+    &copy; <span class="yr">2026</span> <strong>ForkJury&trade;</strong> &middot; <a href="/">Home</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a>
+  </footer>
+<script>Array.prototype.forEach.call(document.querySelectorAll('.yr'), function (e) { e.textContent = new Date().getFullYear(); });</script>
 </body>
 </html>

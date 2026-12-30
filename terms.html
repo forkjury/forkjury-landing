@@ -4,33 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://www.forkjury.com/terms" />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <title>Terms of Service - ForkJury</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --accent: #E8620A; --bg: #0B0B0B; --bg-card: #111111; --border: #1E1E1E; --text: #F0EDE8; --text-secondary: #888077; --text-muted: #3A3530; }
-    body { font-family: "Inter", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .nav-outer { position: sticky; top: 0; background: rgba(11,11,11,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; }
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; max-width: 860px; margin: 0 auto; }
+    :root { --accent: #E8620A; --accent-soft: #ff9a52; --bg: #0e0c0a; --bg-card: #181512; --border: #2b2621; --border-strong: #3c352e; --text: #f4efe8; --text-secondary: #bfb4a6; --text-muted: #938879; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px; overflow-wrap: break-word; }
+    a { color: var(--accent-soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,154,82,0.4); }
+    a:hover { text-decoration-color: var(--accent-soft); }
+    :focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
+    .nav-outer { position: sticky; top: 0; background: rgba(14,12,10,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0.9rem 1.25rem; max-width: 800px; margin: 0 auto; }
     .logo { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px; }
-    .logo-icon { width: 30px; height: 30px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1.5px rgba(232,98,10,0.5); }
+    .logo-icon { width: 30px; height: 30px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1.5px rgba(232,98,10,0.5); }
     .logo .o { color: var(--accent); } .logo .w { color: var(--text); }
-    .back { font-size: 13px; color: var(--text-secondary); transition: color 0.15s; }
-    .back:hover { color: var(--text); text-decoration: none; }
-    .container { max-width: 760px; margin: 0 auto; padding: 3.5rem 1.5rem 6rem; }
-    h1 { font-family: "Fraunces", serif; font-size: 38px; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -1px; }
-    .updated { font-size: 12px; color: var(--text-muted); margin-bottom: 2.5rem; letter-spacing: 0.5px; }
-    h2 { font-size: 16px; font-weight: 600; margin: 2.5rem 0 0.75rem; color: var(--text); letter-spacing: -0.2px; }
-    p { font-size: 14px; color: var(--text-secondary); margin-bottom: 1rem; font-weight: 300; line-height: 1.75; }
-    ul { padding-left: 1.5rem; margin-bottom: 1rem; }
-    li { font-size: 14px; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 300; line-height: 1.65; }
+    .back { font-size: 13.5px; color: var(--text-secondary); text-decoration: none; border: 1px solid var(--border-strong); border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+    .back:hover { color: var(--text); }
+    .container { max-width: 800px; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
+    h1 { font-family: "Fraunces", Georgia, serif; font-size: clamp(32px, 5vw, 46px); font-weight: 600; line-height: 1.1; margin-bottom: 0.75rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.35em; }
+    .updated { font-size: 13px; color: var(--text-muted); margin-bottom: 2rem; }
+    h2 { font-family: "Fraunces", Georgia, serif; font-size: 21px; font-weight: 600; line-height: 1.3; margin: 2.75rem 0 0.9rem; padding-top: 1.75rem; border-top: 1px solid var(--border); color: var(--text); display: flex; align-items: flex-start; gap: 0.55em; }
+    .ic { width: 0.85em; height: 0.85em; flex: none; color: var(--accent); }
+    h2 .ic { margin-top: 0.22em; }
+    p { font-size: 15.5px; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.75; }
+    ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+    li { font-size: 15.5px; color: var(--text-secondary); margin-bottom: 0.6rem; line-height: 1.7; }
+    li::marker { color: var(--accent); }
     strong { color: var(--text); font-weight: 600; }
-    .highlight { background: rgba(232,98,10,0.06); border: 1px solid rgba(232,98,10,0.18); border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .highlight { background: var(--bg-card); border: 1px solid rgba(232,98,10,0.3); border-radius: 14px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
     .highlight p { margin: 0; }
-    footer { text-align: center; padding: 2rem; font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border); }
-    footer a { color: var(--accent); }
+    footer { text-align: center; padding: 2rem 1.25rem; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); }
+    footer strong { color: var(--text-secondary); }
+    @media (max-width: 600px) { .container { padding: 2.25rem 1.15rem 3.5rem; } h2 { font-size: 19px; } }
   </style>
 </head>
 <body>
@@ -46,7 +52,7 @@
     </nav>
   </div>
   <div class="container">
-    <h1>Terms of Service</h1>
+    <h1><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg><span>Terms of Service</span></h1>
     <p class="updated">Last updated: December 2026</p>
 
     <p>These Terms of Service ("Terms" or "Agreement") govern your access to and use of the <strong>ForkJury&trade;</strong> platform and services ("Service") operated by ForkJury ("we", "our", or "us"). By creating an account, clicking to accept, or otherwise using the Service, you agree to be bound by these Terms in their entirety. If you do not agree, do not use the Service.</p>
@@ -55,7 +61,7 @@
       <p><strong>Free Trial:</strong> All new accounts receive a 30-day free trial with full access to Starter plan features. No credit card is required to start. After the trial period, a paid subscription is required to continue using the Service.</p>
     </div>
 
-    <h2>1. Description of Service</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg><span>1. Description of Service</span></h2>
     <p>ForkJury is a review management platform designed for restaurant and local business owners. The Service allows authorized users to:</p>
     <ul>
       <li>Connect their Google Business Profile and Facebook Page to automatically sync public customer reviews into a unified dashboard, and add reviews from their Yelp listing manually to include them in the same dashboard.</li>
@@ -66,7 +72,7 @@
       <li>Receive email alerts for new negative reviews shortly after they are synced from your connected platforms.</li>
     </ul>
 
-    <h2>2. Account Registration and Eligibility</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>2. Account Registration and Eligibility</span></h2>
     <p>To use ForkJury, you must create an account using a valid email address or a Google account. By registering, you represent and warrant that:</p>
     <ul>
       <li>You are at least 18 years of age.</li>
@@ -76,7 +82,7 @@
     </ul>
     <p>You must notify us immediately at <a href="mailto:info@forkjury.com">info@forkjury.com</a> of any unauthorized use of your account. ForkJury will not be liable for any loss or damage resulting from unauthorized use of your account.</p>
 
-    <h2>3. Subscription Plans and Billing</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span>3. Subscription Plans and Billing</span></h2>
     <ul>
       <li><strong>Free Trial:</strong> All new accounts receive a 30-day free trial of the Starter plan features. No credit card is required to start the trial.</li>
       <li><strong>Starter Plan:</strong> $19 USD per month, billed monthly through Polar after the free trial ends.</li>
@@ -88,7 +94,7 @@
       <li><strong>Price Changes:</strong> We reserve the right to modify subscription pricing with at least 30 days advance notice to active subscribers by email.</li>
     </ul>
 
-    <h2>4. Acceptable Use</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span>4. Acceptable Use</span></h2>
     <p>You agree to use the Service only for lawful purposes and in strict compliance with these Terms and all applicable laws and regulations. You agree not to:</p>
     <ul>
       <li>Use the Service to generate, post, or solicit fake, misleading, incentivized, or fraudulent reviews on any platform.</li>
@@ -104,7 +110,7 @@
     </ul>
     <p>Violation of these policies may result in immediate suspension or termination of your account without refund.</p>
 
-    <h2>5. AI-Generated Content</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8z"/><path d="M19 3v4M17 5h4"/></svg><span>5. AI-Generated Content</span></h2>
     <p>ForkJury uses artificial intelligence to generate suggested responses to customer reviews ("AI Suggestions"). You acknowledge and agree that:</p>
     <ul>
       <li>AI Suggestions are generated automatically and may not always be accurate, complete, or appropriate for your specific context.</li>
@@ -118,7 +124,7 @@
       <li>Auto-reply on Facebook (Business plan, off by default, with its own confirmation): if you connect your Facebook Page, turn on this optional feature in Settings and confirm that you accept these terms, you authorize ForkJury to post AI-generated replies on your behalf, as public comments from your Page, under your positive Facebook recommendations (4 and 5 star equivalent), at least an hour after they reach ForkJury and up to 5 a day. Recommendations that appear to contain a complaint, recommendations that are not positive, recommendations older than 7 days, and recommendations that already have a comment are not answered automatically. You are responsible for those replies as if you had written and approved them, including their compliance with Meta&rsquo;s terms and policies. You can edit or remove any of them, or turn the feature off, at any time; turning it off takes effect within the hour. ForkJury turns this feature off by itself, and emails you, if the connection to your Page expires or Facebook takes back the permission this feature needs. Facebook is operated by Meta, which can change or end the access this feature depends on, and the feature may stop working if that happens.</li>
     </ul>
 
-    <h2>6. Third-Party Integrations</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg><span>6. Third-Party Integrations</span></h2>
     <p>ForkJury integrates with third-party platforms including Google, Meta (Facebook), and Yelp. Your use of these integrations is also governed by the terms of service of those respective platforms:</p>
     <ul>
       <li><a href="https://policies.google.com/terms" target="_blank">Google Terms of Service</a></li>
@@ -132,15 +138,15 @@
     <p>To use the Facebook features you must be authorized to manage the Facebook Page you connect. Meta may change, limit, or stop offering access to recommendations, or the ability to reply to them, at any time; if that happens, some Facebook features of the Service may stop working or work in a limited way, and you can still copy your reply and post it on Facebook yourself.</p>
     <p>ForkJury is not responsible for the availability, performance, accuracy, or policies of third-party platforms. Changes to third-party APIs or policies may affect the functionality of the Service, and we will not be liable for any such impact.</p>
 
-    <h2>7. Your Data and Intellectual Property</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>7. Your Data and Intellectual Property</span></h2>
     <p>You retain full ownership of your business data, review content, and any information you provide to the Service. By using the Service, you grant ForkJury a limited, non-exclusive, worldwide, royalty-free license to process, store, and display your data solely for the purpose of providing the Service to you.</p>
     <p>ForkJury retains all rights, title, and interest in and to the platform, its design, code, trademarks, and content. You may not copy, modify, distribute, or create derivative works based on the Service without our prior written consent.</p>
     <p>We may use anonymized and aggregated usage data derived from your use of the Service to improve the platform, provided such data cannot be used to identify you or your business. Reviews and other content received from Google or Meta are never aggregated or combined across businesses.</p>
 
-    <h2>8. Privacy</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg><span>8. Privacy</span></h2>
     <p>Your use of the Service is governed by our <a href="privacy.html">Privacy Policy</a>, which is incorporated into these Terms by reference. We handle your data in strict accordance with our Privacy Policy and all applicable data protection laws.</p>
 
-    <h2>9. Service Availability and Modifications</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg><span>9. Service Availability and Modifications</span></h2>
     <p>ForkJury will use commercially reasonable efforts to maintain the availability of the Service. However, we do not guarantee uninterrupted, error-free, or completely secure access to the Service at all times. We reserve the right to:</p>
     <ul>
       <li>Modify, suspend, or discontinue any feature or aspect of the Service at any time, with reasonable advance notice where practicable.</li>
@@ -148,17 +154,17 @@
     </ul>
     <p>If we make a material change that significantly reduces the core functionality of the Service, you may cancel your subscription and receive a pro-rated refund for the unused portion of your current billing period.</p>
 
-    <h2>10. Disclaimer of Warranties</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span>10. Disclaimer of Warranties</span></h2>
     <p>THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. FORKJURY DOES NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, SECURE, OR FREE OF HARMFUL COMPONENTS. WE DO NOT GUARANTEE SPECIFIC RESULTS FROM THE USE OF THE SERVICE, INCLUDING ANY IMPROVEMENT TO YOUR BUSINESS REPUTATION, REVIEW RATINGS, OR ONLINE VISIBILITY.</p>
 
-    <h2>11. Limitation of Liability</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span>11. Limitation of Liability</span></h2>
     <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, FORKJURY SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, PUNITIVE, OR EXEMPLARY DAMAGES ARISING FROM OR RELATED TO YOUR USE OF OR INABILITY TO USE THE SERVICE, INCLUDING BUT NOT LIMITED TO LOSS OF PROFITS, LOSS OF DATA, LOSS OF GOODWILL, OR BUSINESS INTERRUPTION, EVEN IF FORKJURY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
     <p>IN ANY CASE, FORKJURY'S TOTAL CUMULATIVE LIABILITY TO YOU FOR ANY AND ALL CLAIMS ARISING OUT OF OR RELATED TO THESE TERMS OR THE SERVICE SHALL NOT EXCEED THE TOTAL AMOUNT YOU PAID TO FORKJURY IN THE THREE (3) MONTHS IMMEDIATELY PRECEDING THE EVENT GIVING RISE TO THE CLAIM.</p>
 
-    <h2>12. Indemnification</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>12. Indemnification</span></h2>
     <p>You agree to indemnify, defend, and hold harmless ForkJury, its officers, directors, employees, and agents from and against any claims, damages, losses, liabilities, costs, and expenses (including reasonable attorneys' fees) arising from: (a) your use of the Service; (b) your violation of these Terms; (c) your violation of any applicable law or regulation; or (d) any content you submit, post, or transmit through the Service.</p>
 
-    <h2>13. Termination</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg><span>13. Termination</span></h2>
     <p>Either party may terminate this Agreement at any time:</p>
     <ul>
       <li><strong>By you:</strong> cancel your subscription at any time through account settings or by contacting <a href="mailto:info@forkjury.com">info@forkjury.com</a>. Termination takes effect at the end of the current billing period.</li>
@@ -166,13 +172,13 @@
     </ul>
     <p>Upon termination, your access to the paid features ends. When your subscription ends we disconnect your Google and Facebook accounts and delete the reviews imported from them. Your account and the reviews you typed in yourself stay until you delete your account or ask us to delete it, and we then delete your personal data within 30 days, as described in our Privacy Policy.</p>
 
-    <h2>14. Changes to Terms</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0115-6.7L21 8M21 3v5h-5M21 12a9 9 0 01-15 6.7L3 16M3 21v-5h5"/></svg><span>14. Changes to Terms</span></h2>
     <p>We may update these Terms from time to time to reflect changes in our practices, legal requirements, or Service features. We will notify you of material changes by email and by posting the updated Terms on this page at least 14 days before they take effect. Your continued use of the Service after the effective date constitutes your acceptance of the updated Terms. If you do not agree with the changes, you may cancel your subscription before they take effect.</p>
 
-    <h2>15. Governing Law and Dispute Resolution</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/></svg><span>15. Governing Law and Dispute Resolution</span></h2>
     <p>These Terms are governed by the laws of the United States, without regard to its conflict of law provisions. Any dispute arising from or relating to these Terms or the Service that cannot be resolved informally shall first be submitted to good-faith mediation. If mediation fails, disputes shall be resolved through binding arbitration in accordance with the rules of the American Arbitration Association. Notwithstanding the foregoing, either party may seek injunctive or other equitable relief in any court of competent jurisdiction.</p>
 
-    <h2>16. Contact</h2>
+    <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>16. Contact</span></h2>
     <p>If you have any questions, concerns, or complaints regarding these Terms or the Service, please contact us:</p>
     <p>
       <strong>ForkJury</strong><br/>
@@ -181,7 +187,8 @@
     </p>
   </div>
   <footer>
-    &copy; 2026 <strong>ForkJury&trade;</strong> &middot; <a href="/">Home</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a>
+    &copy; <span class="yr">2026</span> <strong>ForkJury&trade;</strong> &middot; <a href="/">Home</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a>
   </footer>
+<script>Array.prototype.forEach.call(document.querySelectorAll('.yr'), function (e) { e.textContent = new Date().getFullYear(); });</script>
 </body>
 </html>

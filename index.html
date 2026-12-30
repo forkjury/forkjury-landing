@@ -14,64 +14,79 @@
   <meta property="og:site_name" content="ForkJury">
   <meta property="og:title" content="ForkJury: Review management for restaurants">
   <meta property="og:description" content="ForkJury is review management for restaurants. It brings your Google and Facebook reviews into one dashboard automatically, plus Yelp reviews you add, then helps you respond in seconds with AI. Built for independent restaurant owners.">
-  <meta property="og:image" content="https://www.forkjury.com/dashboard-screenshot.png">
+  <meta property="og:image" content="https://www.forkjury.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ForkJury: Review management for restaurants">
   <meta name="twitter:description" content="ForkJury is review management for restaurants. It brings your Google and Facebook reviews into one dashboard automatically, plus Yelp reviews you add, then helps you respond in seconds with AI. Built for independent restaurant owners.">
-  <meta name="twitter:image" content="https://www.forkjury.com/dashboard-screenshot.png">
+  <meta name="twitter:image" content="https://www.forkjury.com/og-card.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* Same palette and type as the app (app.forkjury.com): warm dark, warm white, the logo orange,
+       a serif for titles and big numbers, soft rounded cards. */
     :root {
       --accent: #E8620A;
-      --accent-hover: #CC5208;
-      --accent-dim: rgba(232,98,10,0.10);
-      --accent-border: rgba(232,98,10,0.22);
-      --bg: #0B0B0B;
-      --bg-card: #111111;
-      --bg-card2: #161616;
-      --bg-hover: #181818;
-      --border: #1E1E1E;
-      --border-mid: #272727;
-      --text: #F0EDE8;
-      --text-secondary: #888077;
-      --text-muted: #3A3530;
-      --green: #22c55e;
-      --star: #f59e0b;
+      --accent-hover: #CF5607;
+      --accent-soft: #FF9A52;
+      --accent-dim: rgba(232,98,10,0.13);
+      --accent-border: rgba(232,98,10,0.36);
+      --bg: #0E0C0A;
+      --bg-alt: #131110;
+      --bg-card: #181512;
+      --bg-raised: #1E1A16;
+      --bg-hover: #27221D;
+      --border: #2B2621;
+      --border-mid: #3C352E;
+      --text: #F4EFE8;
+      --text-secondary: #BFB4A6;
+      --text-muted: #938879;
+      --green: #4ADE80;
+      --star: #F5A623;
       --red: #EF4444;
+      --radius: 18px;
+      --radius-sm: 10px;
+      --lift: inset 0 1px 0 rgba(255,244,232,0.04), 0 1px 2px rgba(0,0,0,0.45);
+      --shadow: 0 30px 80px rgba(0,0,0,0.6);
+      --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --btn: linear-gradient(180deg, #F06A12, #DF5904);
+      --btn-hover: linear-gradient(180deg, #FB741B, #E65F08);
     }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
     body {
       font-family: 'Inter', sans-serif;
       color: var(--text);
       background: var(--bg);
       overflow-x: hidden;
-    }
-    /* Taste Skill: subtle noise grain on body */
-    body::before {
-      content: '';
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 200px 200px;
-      opacity: 0.4;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
     }
     * { position: relative; z-index: 1; }
     a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
+    ::selection { background: rgba(232,98,10,0.45); color: #fff; }
+
+    h1, h2, h3.faq-title { font-family: var(--display); font-optical-sizing: auto; }
+    h2 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+    /* every title carries a small icon, as in the app */
+    .ic { display: inline-block; width: 0.74em; height: 0.74em; vertical-align: -0.03em; margin-right: 0.32em; color: var(--accent); flex-shrink: 0; }
+    .kicker { display: block; font-size: 14px; font-weight: 600; color: var(--accent-soft); margin-bottom: 0.9rem; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .center { text-align: center; }
 
     /* ── NAV ── */
     .nav-outer {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(11,11,11,0.92);
+      background: rgba(14,12,10,0.86);
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
     }
     nav {
       max-width: 1120px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 2rem; gap: 1.5rem;
+      padding: 0.95rem 2rem; gap: 1.5rem;
     }
     .logo { display: flex; align-items: center; gap: 10px; }
     .logo-icon {
@@ -85,441 +100,269 @@
     .logo-wordmark .w { color: var(--text); }
     .nav-center { display: flex; align-items: center; }
     .nav-wa {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(34,197,94,0.07);
-      color: #4ade80; border: 1px solid rgba(74,222,128,0.18);
-      border-radius: 6px; padding: 7px 14px; font-size: 13px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(34,197,94,0.08);
+      color: #4ADE80; border: 1px solid rgba(74,222,128,0.22);
+      border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 500;
       transition: background 0.15s;
-      letter-spacing: -0.1px;
     }
-    .nav-wa:hover { background: rgba(34,197,94,0.13); }
-    .nav-right { display: flex; align-items: center; gap: 12px; }
-    .nav-link { font-size: 13px; color: #B5AFA5; font-weight: 400; transition: color 0.15s; white-space: nowrap; }
+    .nav-wa:hover { background: rgba(34,197,94,0.15); }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-link { font-size: 14px; color: var(--text-secondary); font-weight: 500; transition: color 0.15s; white-space: nowrap; }
     .nav-link:hover { color: var(--text); }
     @keyframes navCtaPulse {
       0%, 100% { box-shadow: 0 0 0 1px rgba(232,98,10,0.5), 0 2px 8px rgba(232,98,10,0.3); transform: scale(1); }
-      50% { box-shadow: 0 0 0 3px rgba(232,98,10,0.9), 0 2px 30px rgba(232,98,10,0.9); transform: scale(1.04); }
+      50% { box-shadow: 0 0 0 3px rgba(232,98,10,0.75), 0 2px 28px rgba(232,98,10,0.75); transform: scale(1.04); }
     }
     .nav-cta {
-      background: var(--accent); color: #fff;
-      border: none; padding: 6px 14px;
-      border-radius: 6px; font-size: 13px; font-weight: 500;
-      cursor: pointer; font-family: 'Inter', sans-serif;
-      transition: background 0.15s, box-shadow 0.15s;
-      display: inline-block;
+      background: var(--btn); color: #fff;
+      padding: 8px 16px; border-radius: var(--radius-sm);
+      font-size: 13.5px; font-weight: 600; display: inline-block;
       animation: navCtaPulse 2.5s ease-in-out infinite;
-      text-shadow: 0 0 1px rgba(0,0,0,0.4), 0 0.5px 0.5px rgba(0,0,0,0.3);
-      -webkit-text-stroke: 0.3px rgba(0,0,0,0.4);
+      text-shadow: 0 1px 1px rgba(0,0,0,0.28);
     }
-    .nav-cta:hover { background: var(--accent-hover); animation: none; box-shadow: 0 0 0 1px rgba(232,98,10,0.6), 0 4px 16px rgba(232,98,10,0.4); }
+    .nav-cta:hover { background: var(--btn-hover); animation: none; box-shadow: 0 0 0 1px rgba(232,98,10,0.6), 0 6px 18px rgba(232,98,10,0.4); }
     .nav-cta .nw { white-space: nowrap; }
 
     /* ── HERO ── */
-    .hero-wrap { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .hero-wrap { overflow: hidden; }
     .hero-glow {
-      position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
-      width: 900px; height: 600px;
-      background: radial-gradient(ellipse at 50% 30%, rgba(232,98,10,0.07) 0%, transparent 65%);
+      position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+      width: 1200px; height: 760px;
+      background: radial-gradient(ellipse at 50% 34%, rgba(232,98,10,0.17) 0%, rgba(232,98,10,0.05) 38%, transparent 68%);
       pointer-events: none;
     }
-    /* Taste Skill: horizontal rule lines as texture */
-    .hero-lines {
-      position: absolute; inset: 0; pointer-events: none;
-      background-image: repeating-linear-gradient(
-        0deg, transparent, transparent 79px, rgba(255,255,255,0.02) 80px
-      );
-    }
-    .hero {
-      text-align: center;
-      padding: 5.5rem 1.5rem 3.5rem;
-      max-width: 960px; margin: 0 auto;
-    }
+    .hero { text-align: center; padding: 5.5rem 1.5rem 3rem; max-width: 1000px; margin: 0 auto; }
     .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: transparent;
-      color: var(--accent);
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-dim); color: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      font-size: 11px; font-weight: 500;
-      padding: 5px 14px; border-radius: 4px;
-      margin-bottom: 2.5rem;
-      letter-spacing: 1.5px; text-transform: uppercase;
+      font-size: 14px; font-weight: 600;
+      padding: 6px 16px 6px 12px; border-radius: 999px;
+      margin-bottom: 2rem;
     }
-    .badge-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
     h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(36px, 5vw, 64px);
-      font-weight: 700; line-height: 1.05;
-      margin-bottom: 1.5rem; letter-spacing: -2px;
+      font-size: clamp(38px, 6.2vw, 72px);
+      font-weight: 600; line-height: 1.04;
+      margin-bottom: 1.6rem; letter-spacing: -0.025em;
     }
     h1 em { color: var(--accent); font-style: italic; }
-    .sub {
-      font-size: 17px; color: var(--text-secondary);
-      max-width: 600px; margin: 0 auto 3rem;
-      line-height: 1.75; font-weight: 300; letter-spacing: 0.1px;
-    }
-    .hero-ctas { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 1.25rem; }
-    .btn-primary {
-      background: var(--accent); color: #fff;
-      border: none; padding: 13px 26px;
-      border-radius: 6px; font-size: 14px; font-weight: 500;
-      cursor: pointer; font-family: 'Inter', sans-serif;
-      transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
-      display: inline-flex; align-items: center; gap: 8px;
-      box-shadow: 0 0 0 1px rgba(232,98,10,0.5), 0 4px 16px rgba(232,98,10,0.3);
-      letter-spacing: -0.1px;
-    }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(232,98,10,0.6), 0 8px 24px rgba(232,98,10,0.35); }
-    .hero-note { font-size: 12px; color: var(--text-secondary); margin-top: 1rem; letter-spacing: 0.3px; }
+    .sub { font-size: 19px; color: var(--text-secondary); max-width: 620px; margin: 0 auto 2rem; line-height: 1.65; }
+    .sub strong { color: var(--text); font-weight: 600; }
+    .hero-note { font-size: 14px; color: var(--text-secondary); }
+    .tick { color: var(--green); }
 
-    /* ── MOCKUP ── */
-    .preview-section {
-      background: var(--bg-card);
-      padding: 2.5rem 0 2.5rem;
+    /* ── PRODUCT SHOT ── */
+    .preview-section { padding: 0 0 6rem; }
+    .preview-section::before {
+      content: ''; position: absolute; left: 50%; top: 6%; transform: translateX(-50%);
+      width: min(1100px, 96%); height: 70%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(232,98,10,0.20), transparent 68%);
+      filter: blur(30px); pointer-events: none;
     }
-    .preview-wrapper {
-      max-width: 1060px; margin: 0 auto;
-      padding: 0 1.5rem 0;
-    }
+    .preview-wrapper { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
     .app-mockup {
-      background: #0D1220;
-      border: 1px solid #1E2A3A;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 -2px 0 0 rgba(232,98,10,0.15), 0 32px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.03);
+      background: #0E0C0A;
+      border: 1px solid var(--border-mid);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: var(--shadow), 0 0 0 6px rgba(244,239,232,0.028);
     }
-    .mockup-bar {
-      background: #080D18; border-bottom: 1px solid #1B263A;
-      padding: 10px 16px; display: flex; align-items: center; gap: 7px;
-    }
-    .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .mockup-url {
-      background: #111827; border-radius: 4px;
-      padding: 4px 14px; font-size: 11px; color: #374B63;
-      margin: 0 auto; font-family: monospace;
-    }
+    .mockup-bar { background: var(--bg-raised); border-bottom: 1px solid var(--border); padding: 11px 16px; display: flex; align-items: center; gap: 7px; }
+    .mockup-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border-mid); }
+    .mockup-url { background: var(--bg); border-radius: 999px; padding: 4px 18px; font-size: 12px; color: var(--text-muted); margin: 0 auto; }
+    .app-mockup picture { display: block; }
+    .app-mockup img { display: block; width: 100%; height: auto; }
 
-    /* ── DIVIDER STRIP ── */
-    .strip {
-      background: var(--bg-card);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 1.25rem 2rem;
-      overflow: hidden;
-    }
-    .strip-inner {
-      max-width: 1000px; margin: 0 auto;
-      display: flex; align-items: center; gap: 3rem;
-      flex-wrap: wrap; justify-content: center;
-    }
-    .strip-item {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 12px; color: var(--text-muted);
-      font-weight: 400; white-space: nowrap;
-    }
-    .strip-item svg { opacity: 0.5; }
+    /* ── AI ANSWERS ── */
+    .ai-section { padding: 6rem 2rem; background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .ai-section h2 { margin-bottom: 1.25rem; }
+    .lead { font-size: 16.5px; color: var(--text-secondary); line-height: 1.75; }
+    .lead strong { color: var(--text); font-weight: 600; }
+    .chat { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow); }
+    .chat-head { display: flex; align-items: center; gap: 8px; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; }
+    .chat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .bubble { border-radius: 16px; font-size: 14.5px; line-height: 1.55; }
+    .bubble-q { background: var(--bg-raised); padding: 12px 18px; margin-bottom: 14px; color: var(--text-secondary); max-width: 85%; border-bottom-left-radius: 4px; }
+    .bubble-a { background: var(--accent-dim); border: 1px solid var(--accent-border); padding: 16px 18px; margin-left: auto; max-width: 92%; border-bottom-right-radius: 4px; }
+    .bubble-a p { margin-bottom: 8px; }
+    .bubble-a p strong { color: var(--accent-soft); }
+    .bubble-a span { font-size: 12.5px; color: var(--text-secondary); }
 
-    /* ── PAIN SECTION ── Taste Skill: editorial asymmetric layout ── */
-    .pain-section {
-      max-width: 1000px; margin: 0 auto;
-      padding: 4.5rem 1.5rem;
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 5rem;
-      align-items: start;
-    }
-    .pain-label-col {}
-    .pain-label-col .eyebrow {
-      font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
-      color: var(--accent); font-weight: 500; margin-bottom: 1.25rem;
-      display: block;
-    }
-    .pain-label-col h2 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(28px, 3vw, 40px);
-      font-weight: 700; line-height: 1.1;
-      letter-spacing: -1px;
-    }
-    .pain-cards-col { display: flex; flex-direction: column; gap: 1px; }
-    .pain-card {
-      padding: 1.75rem 2rem;
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: 48px 1fr;
-      gap: 1.25rem; align-items: start;
-      transition: background 0.2s;
-      cursor: default;
-    }
-    .pain-card:last-child { border-bottom: 1px solid var(--border); }
-    .pain-card:hover { background: var(--bg-card); }
-    .pain-num {
-      font-family: 'Fraunces', serif;
-      font-size: 36px; font-weight: 700;
-      color: var(--text-muted); line-height: 1;
-      letter-spacing: -2px;
-      transition: color 0.2s;
-    }
-    .pain-card:hover .pain-num { color: var(--accent); }
-    .pain-card strong { font-size: 14px; font-weight: 600; display: block; margin-bottom: 0.4rem; color: var(--text); }
-    .pain-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.65; font-weight: 300; }
-
-    /* ── HOW IT WORKS ── Taste Skill: numbered editorial steps ── */
-    .how-section {
-      border-top: 1px solid var(--border);
-      padding: 4.5rem 1.5rem;
-      background: var(--bg-card);
-    }
-    .how-inner { max-width: 1000px; margin: 0 auto; }
+    /* ── CARD ROWS (toolkit and how it works) ── */
+    .how-section { padding: 6rem 1.5rem; }
+    .how-section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); }
+    .how-inner { max-width: 1040px; margin: 0 auto; }
     .how-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
-    .how-title {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(28px, 3vw, 40px);
-      font-weight: 700; letter-spacing: -1px;
-    }
-    .how-sub { font-size: 13px; color: var(--text-secondary); max-width: 260px; line-height: 1.6; font-weight: 300; text-align: right; }
-    .steps-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; align-items: stretch; }
+    .how-sub { font-size: 15px; color: var(--text-secondary); max-width: 300px; line-height: 1.65; text-align: right; }
+    .steps-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; align-items: stretch; }
     .step {
-      padding: 2.5rem 2rem;
-      border-right: 1px solid var(--border);
-      background: var(--bg);
-      transition: background 0.2s;
-      display: flex; flex-direction: column;
+      padding: 2rem 1.6rem 1.6rem;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--lift);
+      display: flex; flex-direction: column; transition: border-color 0.15s;
     }
-    .step:last-child { border-right: none; }
-    .step:hover { background: var(--bg-hover); }
-    .step-num {
-      font-family: 'Fraunces', serif;
-      font-size: 52px; font-weight: 700;
-      color: var(--border-mid); line-height: 1;
-      letter-spacing: -3px; margin-bottom: 1.5rem;
-      transition: color 0.2s;
-    }
-    .step:hover .step-num { color: var(--accent); }
-    .step-icon { margin-bottom: 1rem; }
-    /* plan label and its icon on one row (icon to the right of the label) */
-    .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
-    .step-head .step-icon { display: flex; margin-bottom: 0; line-height: 0; }
-    /* "How it works": number and icon on one row on wide screens too (phones already do this, see the 768px block) */
-    @media (min-width: 769px) {
-      .step-num-row { display: flex; align-items: center; gap: 14px; margin-bottom: 1.25rem; }
-      .step-num-row .step-num { margin-bottom: 0; }
-      .step-num-row .step-icon { display: flex; margin-bottom: 0; line-height: 0; }
-    }
-    .step h3 { font-size: 14px; font-weight: 600; margin-bottom: 0.5rem; line-height: 1.4; }
-    .step p { font-size: 13px; color: var(--text-secondary); line-height: 1.65; font-weight: 300; }
-    .step-mini { margin-top: auto; background: #080D18; border: 1px solid var(--border); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 140px; overflow: hidden; }
+    .step:hover { border-color: var(--border-mid); }
+    .step-num { font-family: var(--display); font-size: 46px; font-weight: 600; color: var(--accent-soft); line-height: 1; letter-spacing: -0.02em; }
+    .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 1.1rem; }
+    .step-head .step-icon { display: flex; line-height: 0; }
+    .tag { display: inline-block; background: var(--accent-dim); color: var(--accent-soft); border: 1px solid var(--accent-border); font-size: 12px; font-weight: 600; padding: 3px 12px; border-radius: 999px; }
+    .step-num-row { display: flex; align-items: center; gap: 14px; margin-bottom: 1.25rem; }
+    .step-num-row .step-icon { display: flex; line-height: 0; }
+    .step h3 { font-size: 17px; font-weight: 600; margin-bottom: 0.6rem; line-height: 1.4; }
+    .step p { font-size: 14.5px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.25rem; }
+    .step-mini { margin-top: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; min-height: 184px; }
     .mini-connect { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; width: 100%; }
-    .mini-btn-g { background: #fff; border: none; border-radius: 5px; padding: 7px 12px; font-size: 10px; color: #3c4043; font-weight: 600; display: flex; align-items: center; gap: 5px; }
-    .mini-btn-yelp { background: #c41200; border-radius: 5px; padding: 7px 12px; font-size: 10px; color: white; }
-    .mini-btn-fb { background: #1877F2; border-radius: 5px; padding: 7px 12px; font-size: 10px; color: white; }
-    .mini-ok { font-size: 10px; color: #34d399; }
-    .mini-review { background: #111827; border-radius: 6px; padding: 10px 12px; border-left: 2px solid var(--green); width: 100%; text-align: left; }
-    .mini-stars { color: var(--star); font-size: 9px; margin-bottom: 3px; }
-    .mini-rtext { font-size: 8px; color: #7A90AA; line-height: 1.4; margin-bottom: 7px; font-style: italic; }
-    .mini-ai { display: inline-flex; align-items: center; gap: 3px; background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-border); border-radius: 3px; padding: 3px 7px; font-size: 8px; font-weight: 600; }
+    .mini-btn-g { background: #fff; border-radius: 7px; padding: 8px 9px; font-size: 12px; color: #3c4043; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+    .mini-btn-yelp { background: #c41200; border-radius: 7px; padding: 8px 9px; font-size: 12px; color: #fff; }
+    .mini-btn-fb { background: #1877F2; border-radius: 7px; padding: 8px 9px; font-size: 12px; color: #fff; }
+    .mini-ok { font-size: 12px; color: var(--green); }
     .mini-score-wrap { text-align: center; width: 100%; }
-    .mini-num { font-size: 32px; font-weight: 900; color: var(--accent); line-height: 1; font-family: 'Fraunces', serif; }
-    .mini-slabel { font-size: 8px; color: var(--accent); font-weight: 600; margin: 3px 0 8px; }
-    .mini-br { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; }
-    .mini-bn { font-size: 7px; color: #7A90AA; width: 36px; }
-    .mini-bg { flex: 1; height: 3px; background: #1B263A; border-radius: 3px; overflow: hidden; }
-    .mini-bf { height: 100%; border-radius: 3px; }
+    .mini-num { font-size: 34px; font-weight: 600; color: var(--accent-soft); line-height: 1; font-family: var(--display); }
+    .mini-slabel { font-size: 11.5px; color: var(--accent-soft); font-weight: 600; margin: 4px 0 9px; }
+    .mini-br { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .mini-bn { font-size: 10.5px; color: var(--text-muted); width: 52px; text-align: left; }
+    .mini-bg { flex: 1; height: 5px; background: var(--bg-hover); border-radius: 5px; overflow: hidden; }
+    .mini-bf { height: 100%; border-radius: 5px; }
+
+    /* ── PROBLEM ── */
+    .pain-section { max-width: 1088px; margin: 0 auto; padding: 2rem 1.5rem 6rem; display: grid; grid-template-columns: 390px 1fr; gap: 3rem; align-items: start; }
+    .pain-section h2 { font-size: clamp(30px, 3.2vw, 40px); }
+    .pain-cards-col { display: flex; flex-direction: column; gap: 14px; }
+    .pain-card { padding: 1.5rem 1.6rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--lift); display: grid; grid-template-columns: 52px 1fr; gap: 1rem; align-items: start; transition: border-color 0.15s; }
+    .pain-card:hover { border-color: var(--accent-border); }
+    .pain-num { font-family: var(--display); font-size: 30px; font-weight: 600; color: var(--accent-soft); line-height: 1.1; }
+    .pain-card strong { font-size: 16px; font-weight: 600; display: block; margin-bottom: 0.45rem; }
+    .pain-card strong .ic { width: 1em; height: 1em; vertical-align: -0.14em; margin-right: 0.45em; }
+    .pain-card p { font-size: 14.5px; color: var(--text-secondary); line-height: 1.65; }
 
     /* ── TRUST ── */
-    .trust-section {
-      border-top: 1px solid var(--border);
-      padding: 4.5rem 1.5rem;
-      background: var(--bg);
-    }
-    .trust-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: stretch; }
-    .trust-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px; padding: 2.5rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .trust-card:hover {
-      border-color: var(--accent-border);
-      box-shadow: 0 0 0 1px var(--accent-border), inset 0 0 40px rgba(232,98,10,0.03);
-    }
-    .trust-icon-wrap {
-      width: 44px; height: 44px; border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 1.5rem; border: 1px solid var(--border);
-      background: var(--bg);
-    }
-    .trust-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 0.75rem; letter-spacing: -0.2px; }
-    /* icon and title on one row, title to the right of the icon (same font size as before) */
+    .trust-section { border-top: 1px solid var(--border); padding: 5rem 1.5rem; }
+    .trust-inner { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .trust-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2.25rem; box-shadow: var(--lift); transition: border-color 0.15s; }
+    .trust-card:hover { border-color: var(--accent-border); }
     .trust-head { display: flex; align-items: center; gap: 14px; margin-bottom: 1rem; }
-    .trust-head .trust-icon-wrap { margin-bottom: 0; flex-shrink: 0; }
-    .trust-head h3 { margin-bottom: 0; }
-    .trust-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; font-weight: 300; }
-    .trust-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      margin-top: 1.25rem; font-size: 13px; color: var(--accent); font-weight: 500;
-      transition: gap 0.15s;
-    }
+    .trust-icon-wrap { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-mid); background: var(--bg-raised); flex-shrink: 0; }
+    .trust-card h3 { font-size: 18px; font-weight: 600; }
+    .trust-card p { font-size: 14.5px; color: var(--text-secondary); line-height: 1.7; }
+    .trust-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 1.25rem; font-size: 14px; color: var(--accent-soft); font-weight: 600; transition: gap 0.15s; }
     .trust-link:hover { gap: 10px; }
 
-    /* ── PRICING ── Taste Skill: editorial price as statement ── */
-    .pricing-section {
-      border-top: 1px solid var(--border);
-      padding: 4.5rem 1.5rem;
-      background: var(--bg-card);
-    }
-    .pricing-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-    .pricing-left {}
-    .pricing-eyebrow { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 1.25rem; display: block; }
-    .pricing-headline {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(28px, 3vw, 40px);
-      font-weight: 700; line-height: 1.1; letter-spacing: -1px;
-      margin-bottom: 1.5rem;
-    }
-    .pricing-sub { font-size: 14px; color: var(--text-secondary); line-height: 1.7; font-weight: 300; margin-bottom: 2rem; }
-    .pricing-features { display: flex; flex-direction: column; gap: 10px; }
-    .pricing-feature { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-secondary); }
-    .pricing-feature::before { content: '\2713'; color: var(--green); font-weight: 700; flex-shrink: 0; font-size: 12px; }
-    .pricing-right {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px; padding: 3rem 2.5rem;
-      text-align: center; position: relative;
-    }
-    .pricing-right::before {
-      content: '';
-      position: absolute; inset: -1px; border-radius: 8px;
-      background: linear-gradient(135deg, rgba(232,98,10,0.15) 0%, transparent 50%);
-      pointer-events: none;
-    }
-    .pricing-tag {
-      display: inline-block;
-      background: var(--accent-dim); color: var(--accent);
-      border: 1px solid var(--accent-border);
-      font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
-      text-transform: uppercase; padding: 4px 14px; border-radius: 3px;
-      margin-bottom: 1.75rem;
-    }
-    .pricing-amount {
-      font-family: 'Fraunces', serif;
-      font-size: 88px; font-weight: 700; line-height: 1;
-      letter-spacing: -5px; margin-bottom: 0.25rem;
-    }
-    .pricing-amount sup { font-size: 32px; vertical-align: super; letter-spacing: 0; }
-    .pricing-amount-sub { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--text-secondary); font-weight: 300; margin-bottom: 2rem; }
-    .pricing-cta {
-      display: block; width: 100%;
-      background: var(--accent); color: #fff;
-      border: none; padding: 14px;
-      border-radius: 6px; font-size: 14px; font-weight: 500;
-      cursor: pointer; font-family: 'Inter', sans-serif;
-      transition: background 0.15s, box-shadow 0.15s;
-      text-align: center;
-      box-shadow: 0 0 0 1px rgba(232,98,10,0.5), 0 4px 16px rgba(232,98,10,0.3);
-    }
-    .pricing-cta:hover { background: var(--accent-hover); box-shadow: 0 0 0 1px rgba(232,98,10,0.6), 0 8px 24px rgba(232,98,10,0.4); }
+    /* ── PRICING ── */
+    .pricing-section { border-top: 1px solid var(--border); padding: 6rem 1.5rem; background: var(--bg-alt); }
+    .pricing-headline { margin-bottom: 0.9rem; }
+    .pricing-intro { font-size: 16px; color: var(--text-secondary); margin-bottom: 0.6rem; }
+    .pricing-made { font-size: 15px; color: var(--accent-soft); font-weight: 600; margin-bottom: 2.5rem; }
+    .cancel-box { max-width: 660px; margin: 0 auto 3rem; background: var(--bg-card); border: 1px solid var(--accent-border); border-radius: var(--radius); padding: 1.25rem 1.6rem; display: flex; align-items: center; gap: 16px; text-align: left; box-shadow: var(--lift); }
+    .cancel-box > span { font-size: 26px; line-height: 1; flex-shrink: 0; }
+    .cancel-box p { font-size: 14.5px; line-height: 1.6; color: var(--text-secondary); }
+    .cancel-box strong { color: var(--text); font-weight: 600; }
+    .pricing-plans-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; align-items: stretch; }
+    .plan { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--lift); padding: 2.25rem 1.6rem 1.75rem; display: flex; flex-direction: column; }
+    .plan.popular { border-color: var(--accent); background: linear-gradient(180deg, rgba(232,98,10,0.11), rgba(232,98,10,0) 220px), var(--bg-card); box-shadow: 0 0 0 1px var(--accent), 0 24px 60px rgba(232,98,10,0.16); }
+    .popular-pill { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--btn); color: #fff; font-size: 12.5px; font-weight: 600; padding: 4px 16px; border-radius: 999px; white-space: nowrap; }
+    .plan-name { font-family: var(--display); font-size: 22px; font-weight: 600; margin-bottom: 0.9rem; }
+    .plan-emoji { font-size: 0.8em; margin-right: 0.35em; }
+    .plan-price { font-family: var(--display); font-size: 62px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+    .plan.popular .plan-price { color: var(--accent-soft); }
+    .plan-price sup { font-size: 24px; vertical-align: super; letter-spacing: 0; color: var(--text-secondary); margin-right: 2px; }
+    .plan-per { font-size: 13px; color: var(--text-muted); margin: 0.4rem 0 1.6rem; padding-bottom: 1.4rem; border-bottom: 1px solid var(--border); }
+    .plan-features { display: flex; flex-direction: column; gap: 11px; margin-bottom: 1.8rem; flex: 1; }
+    .pricing-feature { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+    .pricing-feature::before { content: '\2713'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+    .pricing-feature.founder { background: var(--accent-dim); border-radius: 10px; padding: 10px 12px; margin: 2px -12px 0; }
+    .pricing-feature.founder strong { color: var(--accent-soft); }
+    .plan-btn { display: block; text-align: center; padding: 13px; border-radius: var(--radius-sm); font-size: 14.5px; font-weight: 600; background: var(--btn); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 6px 18px rgba(232,98,10,0.25); transition: box-shadow 0.15s, transform 0.08s; }
+    .plan-btn:hover { background: var(--btn-hover); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 10px 26px rgba(232,98,10,0.4); }
+    .plan-note { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); text-align: center; margin-top: 0.8rem; }
 
-    /* ── FINAL CTA ── */
-    .final-section {
-      border-top: 1px solid var(--border);
-      padding: 5rem 1.5rem;
-      text-align: center;
-      background: var(--bg-card);
-    }
-    .final-eyebrow { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 1.25rem; display: block; }
-    .final-title {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(32px, 4vw, 52px);
-      font-weight: 700; line-height: 1.05;
-      letter-spacing: -1.5px; margin-bottom: 1.25rem;
-      max-width: 640px; margin-left: auto; margin-right: auto;
-    }
-    .final-sub { font-size: 15px; color: var(--text-secondary); margin-bottom: 2.5rem; font-weight: 300; line-height: 1.7; }
-    .final-ctas { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 2rem; }
+    /* ── QUESTIONS ── */
+    .faq-section { padding: 6rem 1.5rem; }
+    .faq-inner { max-width: 720px; margin: 0 auto; }
+    h3.faq-title { font-size: clamp(28px, 3vw, 36px); font-weight: 600; letter-spacing: -0.015em; text-align: center; margin-bottom: 2.25rem; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem 1.4rem; }
+    .faq-q { display: flex; align-items: center; gap: 10px; font-size: 15.5px; font-weight: 600; margin-bottom: 0.45rem; }
+    .faq-q .ic { width: 18px; height: 18px; margin: 0; }
+    .faq-a { font-size: 14.5px; color: var(--text-secondary); line-height: 1.65; padding-left: 28px; }
+
+    /* ── FINAL ── */
+    .final-section { padding: 6rem 1.5rem; text-align: center; background: var(--bg-alt); border-top: 1px solid var(--border); overflow: hidden; }
+    .final-section::before { content: ''; position: absolute; left: 50%; bottom: -260px; transform: translateX(-50%); width: 900px; height: 520px; background: radial-gradient(ellipse at 50% 50%, rgba(232,98,10,0.2), transparent 66%); pointer-events: none; }
+    .final-title { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -0.025em; max-width: 700px; margin: 0 auto 1.25rem; }
+    .final-sub { font-size: 17px; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.7; }
     .final-notes { display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap; }
-    .final-note { font-size: 12px; color: var(--text-secondary); letter-spacing: 0.3px; }
+    .final-note { font-size: 14px; color: var(--text-secondary); }
 
     /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem; text-align: center;
-      font-size: 13px; color: var(--text-secondary);
-      background: var(--bg);
-    }
-    footer a { color: var(--accent); }
+    footer { border-top: 1px solid var(--border); padding: 2.25rem 2rem; text-align: center; font-size: 13px; color: var(--text-secondary); }
+    footer a { color: var(--accent-soft); }
     .footer-badges { display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
     .footer-badge { font-size: 13px; color: var(--text-secondary); }
     .footer-dot { color: #C8C0B4; font-weight: 700; margin: 0 0.15em; }
 
-    /* ── WA BTN ── */
+    /* ── FLOATING BUTTONS ── */
     .wa-btn {
       position: fixed; bottom: 24px; right: 24px; z-index: 1000;
       background: #25D366; color: white; border-radius: 50%;
-      width: 50px; height: 50px;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 20px rgba(37,211,102,0.3);
-      text-decoration: none; transition: transform .15s, box-shadow .15s;
+      width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.3); transition: transform .15s, box-shadow .15s;
     }
     .wa-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.4); }
     .free-trial-btn {
       position: fixed; bottom: 24px; left: 24px; z-index: 1000;
-      background: var(--accent); color: #fff;
-      border-radius: 25px; height: 50px; padding: 0 18px;
+      background: var(--btn); color: #fff;
+      border-radius: 25px; height: 50px; padding: 0 20px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif;
-      text-decoration: none; white-space: nowrap;
+      font-size: 13.5px; font-weight: 600; white-space: nowrap;
       box-shadow: 0 4px 20px rgba(232,98,10,0.3);
-      transition: background 0.15s, box-shadow 0.15s;
       animation: navCtaPulse 2.5s ease-in-out infinite;
-      text-shadow: 0 0 1px rgba(0,0,0,0.4), 0 0.5px 0.5px rgba(0,0,0,0.3);
-      -webkit-text-stroke: 0.3px rgba(0,0,0,0.4);
+      text-shadow: 0 1px 1px rgba(0,0,0,0.28);
     }
-    .free-trial-btn:hover { background: var(--accent-hover); animation: none; box-shadow: 0 8px 28px rgba(232,98,10,0.4); }
+    .free-trial-btn:hover { background: var(--btn-hover); animation: none; box-shadow: 0 8px 28px rgba(232,98,10,0.4); }
 
-    /* ── AI VISIBILITY GRID ── */
-    .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-
-    /* ── RESPONSIVE ── */
+    /* ── SMALLER SCREENS ── */
+    @media (max-width: 900px) {
+      .steps-list { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .pricing-plans-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; gap: 28px; }
+      .pain-section { grid-template-columns: 1fr; gap: 2rem; }
+      .ai-grid { grid-template-columns: 1fr; gap: 2.5rem; max-width: 560px; }
+      .how-sub { text-align: left; }
+    }
     @media (max-width: 768px) {
-      nav { padding: 1rem; gap: 0.75rem; }
+      nav { padding: 0.85rem 1rem; gap: 0.75rem; }
       .nav-right { gap: 11px; }
       .nav-cta { padding: 9px 14px; text-align: center; }
       .nav-center { display: none; }
-      .hero { padding: 3.5rem 1rem 2.5rem; }
-      .preview-section { padding: 2rem 0; }
-      .ai-section { padding: 2.5rem 1.5rem !important; }
-      .ai-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .pain-section { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem; }
-      .pain-num { color: var(--accent); }
-      .steps-list { grid-template-columns: 1fr; }
-      .step { border-right: none; border-bottom: 1px solid var(--border); padding: 1.75rem 1.5rem; }
-      .step:last-child { border-bottom: none; }
-      .step-num { font-size: 32px; margin-bottom: 0.75rem; color: var(--accent); }
-      .step-icon { margin-bottom: 0.5rem; }
-      .step-num-row { display: flex; align-items: center; gap: 10px; margin-bottom: 0.5rem; }
-      .step-num-row .step-num { margin-bottom: 0; }
-      .step-num-row .step-icon { margin-bottom: 0; }
-      .step-mini { height: 100px; margin-top: 12px; }
-      .how-header { margin-bottom: 2rem; }
-      .how-section { padding: 2.75rem 1.5rem; }
-      .trust-section { padding: 2.5rem 1.5rem; }
-      .pricing-section { padding: 2.75rem 1.5rem; }
+      .hero { padding: 3rem 1.1rem 2.25rem; }
+      .badge { margin-bottom: 1.5rem; }
+      .sub { font-size: 17px; }
+      .preview-section { padding: 0 0 3.5rem; }
+      .ai-section { padding: 3.5rem 1.25rem; }
+      .pain-section { padding: 1rem 1.25rem 3.5rem; }
+      .how-section { padding: 3.5rem 1.25rem; }
+      .how-header { margin-bottom: 1.75rem; }
+      .trust-section { padding: 3rem 1.25rem; }
       .trust-inner { grid-template-columns: 1fr; }
-      .pricing-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      .pricing-plans-grid { grid-template-columns: 1fr !important; }
-      .pricing-plans-grid > div { padding: 2rem 1.5rem !important; }
-      .how-sub { text-align: left; }
-      .faq-section { padding: 3rem 1.5rem !important; }
-      .final-section { padding: 3rem 1.5rem; }
+      .trust-card { padding: 1.6rem; }
+      .pricing-section { padding: 3.5rem 1.25rem; }
+      .faq-section { padding: 3.5rem 1.25rem; }
+      .final-section { padding: 3.5rem 1.25rem; }
       .wa-btn { bottom: 16px; right: 16px; }
       .free-trial-btn { bottom: 16px; left: 16px; }
-      footer { padding-top: 1.5rem; padding-bottom: 5.5rem; }
+      footer { padding: 1.5rem 1rem 5.5rem; }
       .footer-badges { gap: 0.6rem; flex-wrap: nowrap; }
       .footer-badge { font-size: 10.5px; white-space: nowrap; }
       .footer-privacy-links { display: block; margin-top: 1.25rem; }
       .footer-dot-lead { display: none; }
     }
+    @media (max-width: 600px) {
+      /* on a phone the picture is the phone version of the app, framed as a phone */
+      .app-mockup { max-width: 320px; margin: 0 auto; border-radius: 34px; border: 7px solid var(--bg-hover); box-shadow: var(--shadow), 0 0 0 1px var(--border-mid); }
+      .mockup-bar { display: none; }
+    }
     @media (max-width: 480px) {
-      h1 { letter-spacing: -1px; }
-      .pricing-amount { font-size: 64px; }
+      h1 { letter-spacing: -0.02em; }
+      .pain-card { grid-template-columns: 1fr; gap: 0.35rem; padding: 1.3rem; }
       /* the three ticks: one under the other, ticks lined up, block centered, no stray dots */
       .hero-note { display: table; margin-left: auto; margin-right: auto; text-align: left; line-height: 1.8; }
       .hn-item { display: block; }
@@ -534,6 +377,10 @@
     @media (max-width: 349px) {
       /* very narrow phones: the button goes on two lines (Start / Free Trial), centered and a bit smaller */
       .nav-cta { font-size: 12px; line-height: 1.2; padding: 6px 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .nav-cta, .free-trial-btn { animation: none; }
     }
   </style>
 </head>
@@ -564,68 +411,70 @@
   <!-- HERO -->
   <div class="hero-wrap">
     <div class="hero-glow"></div>
-    <div class="hero-lines"></div>
     <section class="hero">
       <div class="badge">
         <span style="font-size:16px;line-height:1">🍽️</span>
         Built for restaurant owners
       </div>
       <h1>Never lose a customer to an<br><em>unanswered review</em> with AI</h1>
-      <p class="sub"><span style="color:#BDB7B0;font-weight:500">ForkJury&trade;</span> brings your Google and Facebook reviews into one dashboard automatically, add your Yelp reviews too, and helps you respond in seconds with AI.</p>
+      <p class="sub"><strong>ForkJury&trade;</strong> brings your Google and Facebook reviews into one dashboard automatically, add your Yelp reviews too, and helps you respond in seconds with AI.</p>
 
-      <p class="hero-note"><span class="hn-item"><span style="color:var(--green)">&#10003;</span> No credit card</span><span class="hn-sep"> &nbsp;&nbsp;&middot;&nbsp;&nbsp; </span><span class="hn-item"><span style="color:var(--green)">&#10003;</span> 30 days free on Starter</span><span class="hn-sep"> &nbsp;&nbsp;&middot;&nbsp;&nbsp; </span><span class="hn-item"><span style="color:var(--green)">&#10003;</span> Cancel anytime</span></p>
+      <p class="hero-note"><span class="hn-item"><span class="tick">&#10003;</span> No credit card</span><span class="hn-sep"> &nbsp;&nbsp;&middot;&nbsp;&nbsp; </span><span class="hn-item"><span style="color:var(--green)">&#10003;</span> 30 days free on Starter</span><span class="hn-sep"> &nbsp;&nbsp;&middot;&nbsp;&nbsp; </span><span class="hn-item"><span style="color:var(--green)">&#10003;</span> Cancel anytime</span></p>
     </section>
   </div>
 
     <!-- MOCKUP -->
   <div class="preview-section">
   <div class="preview-wrapper">
-    <div class="app-mockup" style="padding:0;overflow:hidden">
+    <div class="app-mockup">
       <div class="mockup-bar">
-        <div class="mockup-dot" style="background:#ef4444"></div>
-        <div class="mockup-dot" style="background:#f59e0b"></div>
-        <div class="mockup-dot" style="background:#22c55e"></div>
+        <div class="mockup-dot"></div>
+        <div class="mockup-dot"></div>
+        <div class="mockup-dot"></div>
         <div class="mockup-url">app.forkjury.com/dashboard</div>
       </div>
-      <img src="dashboard-screenshot.png" alt="ForkJury dashboard" style="display:block;width:100%;height:auto">
+      <picture>
+        <source media="(max-width: 600px)" srcset="dashboard-screenshot-phone.png" width="780" height="1600">
+        <img src="dashboard-screenshot.png" alt="ForkJury dashboard" width="2560" height="1840">
+      </picture>
     </div>
   </div>
   </div>
 <!-- AI VISIBILITY -->
-  <div class="ai-section" style="padding:4rem 2rem;background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
-    <div class="ai-grid" style="max-width:1000px;margin:0 auto;align-items:center">
+  <div class="ai-section">
+    <div class="ai-grid wrap">
       <div>
-        <span style="font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:1.25rem;display:block">The 2026 shift</span>
-        <h2 style="font-family:'Fraunces',serif;font-size:32px;line-height:1.2;margin-bottom:1.25rem">Your reviews aren't just for Google anymore</h2>
-        <p style="font-size:15px;color:var(--text-secondary);font-weight:300;line-height:1.7">When someone asks ChatGPT, Perplexity, or Google's AI Overview <strong style="color:var(--text)">"where should I eat tonight?"</strong>, they often draw on reviews and business details to answer. ForkJury helps you keep your reviews answered, so people find a restaurant that replies.</p>
+        <span class="kicker">The AI shift</span>
+        <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Your reviews aren't just for Google anymore</h2>
+        <p class="lead">When someone asks ChatGPT, Perplexity, or Google's AI Overview <strong>"where should I eat tonight?"</strong>, they often draw on reviews and business details to answer. ForkJury helps you keep your reviews answered, so people find a restaurant that replies.</p>
       </div>
-      <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:1.75rem;box-shadow:0 12px 40px rgba(0,0,0,0.3)">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
-          <div style="width:8px;height:8px;border-radius:50%;background:#4ade80"></div>
-          <span style="font-size:11px;color:var(--text-secondary);letter-spacing:0.5px">AI ASSISTANT &middot; EXAMPLE</span>
+      <div class="chat">
+        <div class="chat-head">
+          <div class="chat-dot"></div>
+          <span>AI ASSISTANT &middot; EXAMPLE</span>
         </div>
-        <div style="background:var(--bg-card);border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:13px;color:var(--text-secondary);max-width:85%">Best Italian spot near me tonight?</div>
-        <div style="background:rgba(232,98,10,0.1);border:1px solid rgba(232,98,10,0.25);border-radius:10px;padding:14px 16px;margin-left:auto;max-width:90%">
-          <p style="font-size:13px;color:var(--text);line-height:1.5;margin:0 0 8px">Based on recent reviews, <strong style="color:var(--accent)">The Golden Fork</strong> stands out, with guests consistently praising the pasta and attentive service.</p>
-          <span style="font-size:11px;color:var(--text-secondary)">★★★★★ 4.8 &middot; 340 reviews</span>
+        <div class="bubble bubble-q">Best Italian spot near me tonight?</div>
+        <div class="bubble bubble-a">
+          <p>Based on recent reviews, <strong>The Golden Fork</strong> stands out, with guests consistently praising the pasta and attentive service.</p>
+          <span>★★★★★ 4.8 &middot; 340 reviews</span>
         </div>
       </div>
     </div>
   </div>
   <!-- AI FEATURES BY PLAN -->
-  <div class="how-section" style="border-top:1px solid var(--border)">
+  <div class="how-section">
     <div class="how-inner">
       <div class="how-header">
         <div>
-          <span style="font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:1.25rem;display:block">Included in every plan</span>
-          <h2 class="how-title" style="font-size:32px">Your AI-search toolkit,<br>one feature at a time</h2>
+          <span class="kicker">One for each plan</span>
+          <h2 class="how-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Your AI-search toolkit,<br>one feature at a time</h2>
         </div>
         <p class="how-sub">From knowing where you stand, to seeing how you compare with the restaurant down the street.</p>
       </div>
       <div class="steps-list">
         <div class="step">
           <div class="step-head">
-            <span style="display:inline-block;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border);font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:3px">Starter</span>
+            <span class="tag">Starter</span>
             <div class="step-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
             </div>
@@ -636,7 +485,7 @@
             <div class="mini-score-wrap">
               <div class="mini-num" style="font-size:26px">4.6<span style="font-size:13px;color:var(--star)">&#9733;</span></div>
               <div class="mini-slabel">Above the study average</div>
-              <div style="width:100%;background:#111827;border-radius:5px;padding:8px 10px;font-size:9px;color:#7A90AA;text-align:left;line-height:1.6">
+              <div style="width:100%;background:#1E1A16;border-radius:5px;padding:8px 10px;font-size:11px;color:#A89D8F;text-align:left;line-height:1.6">
                 <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span>ChatGPT picks (SOCi 2026)</span><span style="color:var(--text)">4.3</span></div>
                 <div style="display:flex;justify-content:space-between"><span>Your rating</span><span style="color:#4ade80;font-weight:600">4.6 &#10003;</span></div>
               </div>
@@ -645,7 +494,7 @@
         </div>
         <div class="step">
           <div class="step-head">
-            <span style="display:inline-block;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border);font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:3px">Pro</span>
+            <span class="tag">Pro</span>
             <div class="step-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
             </div>
@@ -653,16 +502,16 @@
           <h3>Know what guests mention, then post about it</h3>
           <p>AI finds the dishes and staff members your customers mention by name. The post maker turns your specials and events, in your own words, into a ready-to-post image.</p>
           <div class="step-mini" style="gap:8px;padding:12px">
-            <div style="width:100%;background:#111827;border-radius:5px;padding:8px 10px;text-align:left">
-              <div style="font-size:10px;font-weight:600;color:var(--text)">Truffle Risotto</div>
-              <div style="font-size:8px;color:#7A90AA;margin-top:1px">Mentioned in 14 reviews</div>
+            <div style="width:100%;background:#1E1A16;border-radius:5px;padding:8px 10px;text-align:left">
+              <div style="font-size:12px;font-weight:600;color:var(--text)">Truffle Risotto</div>
+              <div style="font-size:11px;color:#A89D8F;margin-top:1px">Mentioned in 14 reviews</div>
             </div>
-            <div style="background:rgba(232,98,10,0.12);border:1px solid rgba(232,98,10,0.3);border-radius:3px;padding:4px 10px;font-size:8px;color:#E8620A;font-weight:600">&#128248; Promo post maker</div>
+            <div style="background:rgba(232,98,10,0.12);border:1px solid rgba(232,98,10,0.3);border-radius:3px;padding:4px 10px;font-size:11px;color:#E8620A;font-weight:600">&#128248; Promo post maker</div>
           </div>
         </div>
         <div class="step">
           <div class="step-head">
-            <span style="display:inline-block;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border);font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:3px">Business</span>
+            <span class="tag">Business</span>
             <div class="step-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
             </div>
@@ -671,11 +520,11 @@
           <p>See how your Google rating and review count compare with nearby restaurants.</p>
           <div class="step-mini">
             <div class="mini-score-wrap">
-              <div style="font-size:11px;color:var(--text-secondary);margin-bottom:8px">Your Google rating <strong style="color:var(--accent)">4.6</strong></div>
+              <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:8px">Your Google rating <strong style="color:var(--accent)">4.6</strong></div>
               <div style="width:100%;display:flex;flex-direction:column;gap:5px">
-                <div style="display:flex;align-items:center;gap:6px;font-size:8px"><span style="width:58px;text-align:left;color:#7A90AA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bella Napoli</span><div class="mini-bg" style="flex:1"><div class="mini-bf" style="width:96%;background:#7A90AA"></div></div><span style="color:#7A90AA">4.8</span></div>
-                <div style="display:flex;align-items:center;gap:6px;font-size:8px"><span style="width:58px;text-align:left;color:#7A90AA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Casa Roma</span><div class="mini-bg" style="flex:1"><div class="mini-bf" style="width:90%;background:#7A90AA"></div></div><span style="color:#7A90AA">4.5</span></div>
-                <div style="display:flex;align-items:center;gap:6px;font-size:8px"><span style="width:58px;text-align:left;color:#7A90AA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pasta Palace</span><div class="mini-bg" style="flex:1"><div class="mini-bf" style="width:86%;background:#7A90AA"></div></div><span style="color:#7A90AA">4.3</span></div>
+                <div style="display:flex;align-items:center;gap:6px;font-size:11px"><span style="width:80px;text-align:left;color:#A89D8F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bella Napoli</span><div class="mini-bg" style="flex:1"><div class="mini-bf" style="width:96%;background:#A89D8F"></div></div><span style="color:#A89D8F">4.8</span></div>
+                <div style="display:flex;align-items:center;gap:6px;font-size:11px"><span style="width:80px;text-align:left;color:#A89D8F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Casa Roma</span><div class="mini-bg" style="flex:1"><div class="mini-bf" style="width:90%;background:#A89D8F"></div></div><span style="color:#A89D8F">4.5</span></div>
+                <div style="display:flex;align-items:center;gap:6px;font-size:11px"><span style="width:80px;text-align:left;color:#A89D8F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pasta Palace</span><div class="mini-bg" style="flex:1"><div class="mini-bf" style="width:86%;background:#A89D8F"></div></div><span style="color:#A89D8F">4.3</span></div>
               </div>
             </div>
           </div>
@@ -685,30 +534,30 @@
   </div>
 
   <!-- PAIN SECTION -->
-  <div class="pain-section" style="background:var(--bg)">
+  <div class="pain-section">
     <div class="pain-label-col">
-      <span class="eyebrow">The problem</span>
-      <h2>Why restaurants lose customers every day</h2>
+      <span class="kicker">The problem</span>
+      <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Why restaurants lose customers every day</h2>
     </div>
     <div class="pain-cards-col">
       <div class="pain-card">
         <div class="pain-num">01</div>
         <div>
-          <strong>An unanswered review keeps being read</strong>
+          <strong><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>An unanswered review keeps being read</strong>
           <p>Potential customers read your reviews before walking in. Silence tells them you don't care.</p>
         </div>
       </div>
       <div class="pain-card">
         <div class="pain-num">02</div>
         <div>
-          <strong>You're too busy to check reviews every day</strong>
+          <strong><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>You're too busy to check reviews every day</strong>
           <p>Between the kitchen, the staff, and the bills, who has time to monitor Google, Facebook and Yelp?</p>
         </div>
       </div>
       <div class="pain-card">
         <div class="pain-num">03</div>
         <div>
-          <strong>Your competitors are responding. You're not.</strong>
+          <strong><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>Your competitors are responding. You're not.</strong>
           <p>Customers compare side by side. A restaurant that replies looks more attentive.</p>
         </div>
       </div>
@@ -716,10 +565,10 @@
   </div>
 
   <!-- HOW IT WORKS -->
-  <div class="how-section">
+  <div class="how-section alt">
     <div class="how-inner">
       <div class="how-header">
-        <h2 class="how-title">Up and running<br>in 2 minutes</h2>
+        <h2 class="how-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><circle cx="12" cy="14" r="8"/><path d="M12 14l3-3"/></svg>Up and running<br>in 2 minutes</h2>
         <p class="how-sub">Three steps to never miss a review again.</p>
       </div>
       <div class="steps-list">
@@ -751,18 +600,18 @@
           <h3>Automate your customer engagement</h3>
           <p>ForkJury suggests a reply written by AI in seconds. You check it, edit it if you like, and send it.</p>
           <div class="step-mini" style="gap:6px;padding:10px 12px">
-            <div style="width:100%;background:#111827;border-radius:5px;padding:7px 9px;border-left:2px solid #f59e0b">
-              <div style="color:#f59e0b;font-size:9px;margin-bottom:2px">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <div style="font-size:8px;color:#7A90AA;font-style:italic;line-height:1.3">"The pasta was the best I've ever had..."</div>
+            <div style="width:100%;background:#1E1A16;border-radius:5px;padding:7px 9px;border-left:2px solid #f59e0b">
+              <div style="color:#f59e0b;font-size:11px;margin-bottom:2px">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div style="font-size:11px;color:#A89D8F;font-style:italic;line-height:1.3">"The pasta was the best I've ever had..."</div>
             </div>
             <div style="display:flex;align-items:center;justify-content:center;gap:5px;width:100%">
-              <div style="flex:1;height:1px;background:#1B263A"></div>
-              <div style="background:rgba(232,98,10,0.12);border:1px solid rgba(232,98,10,0.3);border-radius:3px;padding:3px 8px;font-size:8px;color:#E8620A;font-weight:600;white-space:nowrap">&#10024; AI Suggest</div>
-              <div style="flex:1;height:1px;background:#1B263A"></div>
+              <div style="flex:1;height:1px;background:#332C25"></div>
+              <div style="background:rgba(232,98,10,0.12);border:1px solid rgba(232,98,10,0.3);border-radius:3px;padding:3px 8px;font-size:11px;color:#E8620A;font-weight:600;white-space:nowrap">&#10024; AI Suggest</div>
+              <div style="flex:1;height:1px;background:#332C25"></div>
             </div>
-            <div style="width:100%;background:#0d1f14;border-radius:5px;padding:7px 9px;border-left:2px solid #22c55e">
-              <div style="font-size:7px;color:#34d399;font-weight:600;margin-bottom:2px">AI Generated &rarr;</div>
-              <div style="font-size:8px;color:#7A90AA;line-height:1.3">"Thank you Maria! We're thrilled you loved it. See you soon!"</div>
+            <div style="width:100%;background:#132418;border-radius:5px;padding:7px 9px;border-left:2px solid #22c55e">
+              <div style="font-size:10.5px;color:#4ADE80;font-weight:600;margin-bottom:2px">AI Generated &rarr;</div>
+              <div style="font-size:11px;color:#A89D8F;line-height:1.3">"Thank you Maria! We're thrilled you loved it. See you soon!"</div>
             </div>
           </div>
         </div>
@@ -816,25 +665,25 @@
 
   <!-- PRICING -->
   <div class="pricing-section">
-    <div style="max-width:1000px;margin:0 auto">
-      <span class="pricing-eyebrow" style="display:block;text-align:center">Pricing</span>
-      <h2 class="pricing-headline" style="text-align:center;margin-bottom:0.75rem">Simple, honest pricing</h2>
-      <p style="text-align:center;font-size:14px;color:var(--text-secondary);font-weight:300;margin-bottom:0.75rem">Start free. Upgrade as you grow.</p>
-      <p style="text-align:center;font-size:13px;color:var(--accent);font-weight:500;margin-bottom:3rem">Made for independent restaurants, at independent restaurant prices.</p>
+    <div class="wrap">
+      <span class="kicker center">Pricing</span>
+      <h2 class="pricing-headline center"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><path d="M7 7h.01"/></svg>Simple, honest pricing</h2>
+      <p class="pricing-intro center">Start free. Upgrade as you grow.</p>
+      <p class="pricing-made center">Made for independent restaurants, at independent restaurant prices.</p>
 
-      <div style="max-width:640px;margin:0 auto 2.5rem;background:rgba(232,98,10,0.08);border:1px solid rgba(232,98,10,0.3);border-radius:12px;padding:1.25rem 1.75rem;display:flex;align-items:center;gap:14px;text-align:left">
-        <span style="font-size:24px;line-height:1;flex-shrink:0">🔓</span>
-        <p style="font-size:14px;color:var(--text);margin:0;line-height:1.5"><strong style="color:var(--accent)">Cancel online, anytime.</strong> No calls to make, no rep trying to talk you out of it, no email to send and wait on. Open Manage Subscription in your account and cancel there.</p>
+      <div class="cancel-box">
+        <span>🔓</span>
+        <p><strong>Cancel online, anytime.</strong> No calls to make, no rep trying to talk you out of it, no email to send and wait on. Open Manage Subscription in your account and cancel there.</p>
       </div>
 
-      <div class="pricing-plans-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:10px;overflow:hidden">
+      <div class="pricing-plans-grid">
 
         <!-- STARTER -->
-        <div style="background:var(--bg);padding:2.5rem 2rem;display:flex;flex-direction:column;position:relative">
-          <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1.25rem">Starter</div>
-          <div style="font-family:'Fraunces',serif;font-size:56px;font-weight:700;line-height:1;letter-spacing:-3px;margin-bottom:0.25rem;color:var(--accent)"><sup style="font-size:22px;vertical-align:super">$</sup>19</div>
-          <div style="font-size:12px;color:var(--text-secondary);margin-bottom:2rem">per month</div>
-          <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:2rem;flex:1">
+        <div class="plan">
+          <h3 class="plan-name"><span class="plan-emoji" aria-hidden="true">🍴</span>Starter</h3>
+          <div class="plan-price"><sup>$</sup>19</div>
+          <div class="plan-per">per month</div>
+          <div class="plan-features">
             <div class="pricing-feature">Everything you need to get started</div>
             <div class="pricing-feature">Dashboard Google, Facebook &amp; Yelp</div>
             <div class="pricing-feature">AI Suggest, 100 replies/month</div>
@@ -846,17 +695,17 @@
             <div class="pricing-feature">AI replies that invite unhappy guests to contact you privately</div>
             <div class="pricing-feature">Cancel anytime, no contracts</div>
           </div>
-          <a href="https://app.forkjury.com/register.html" style="display:block;text-align:center;padding:11px;border-radius:6px;font-size:13px;font-weight:500;background:var(--accent);color:#fff;box-shadow:0 0 0 1px rgba(232,98,10,0.5),0 4px 16px rgba(232,98,10,0.3);transition:background 0.15s" onmouseover="this.style.background='var(--accent-hover)'" onmouseout="this.style.background='var(--accent)'">Start Free Trial &rarr;</a>
-          <p style="font-size:12px;color:var(--text-secondary);text-align:center;margin-top:0.75rem"><span style="color:var(--green)">&#10003;</span> 30 days free &middot; <span style="color:var(--green)">&#10003;</span> No credit card</p>
+          <a href="https://app.forkjury.com/register.html" class="plan-btn">Start Free Trial &rarr;</a>
+          <p class="plan-note"><span style="color:var(--green)">&#10003;</span> 30 days free &middot; <span style="color:var(--green)">&#10003;</span> No credit card</p>
         </div>
 
         <!-- PRO -->
-        <div style="background:var(--bg-card);padding:2.5rem 2rem;display:flex;flex-direction:column;position:relative">
-          <div style="position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 16px;border-radius:0 0 6px 6px">Most Popular</div>
-          <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1.25rem">Pro</div>
-          <div style="font-family:'Fraunces',serif;font-size:56px;font-weight:700;line-height:1;letter-spacing:-3px;margin-bottom:0.25rem;color:var(--accent)"><sup style="font-size:22px;vertical-align:super">$</sup>39</div>
-          <div style="font-size:12px;color:var(--text-secondary);margin-bottom:2rem">per month</div>
-          <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:2rem;flex:1">
+        <div class="plan popular">
+          <div class="popular-pill">Most Popular</div>
+          <h3 class="plan-name"><span class="plan-emoji" aria-hidden="true">⭐</span>Pro</h3>
+          <div class="plan-price"><sup>$</sup>39</div>
+          <div class="plan-per">per month</div>
+          <div class="plan-features">
             <div class="pricing-feature">Everything in Starter</div>
             <div class="pricing-feature">Unlimited AI replies</div>
             <div class="pricing-feature">Promo post maker for specials and events, with AI captions</div>
@@ -866,16 +715,16 @@
             <div class="pricing-feature">Website info code that helps search engines and AI read your hours and address</div>
             <div class="pricing-feature">Replies in English &amp; Spanish</div>
           </div>
-          <a href="https://app.forkjury.com/register.html?plan=pro" style="display:block;text-align:center;padding:11px;border-radius:6px;font-size:13px;font-weight:500;background:var(--accent);color:#fff;box-shadow:0 0 0 1px rgba(232,98,10,0.5),0 4px 16px rgba(232,98,10,0.3);transition:background 0.15s" onmouseover="this.style.background='var(--accent-hover)'" onmouseout="this.style.background='var(--accent)'">Subscribe to Pro &rarr;</a>
-          <p style="font-size:12px;color:var(--text-secondary);text-align:center;margin-top:0.75rem"><span style="color:var(--green)">&#10003;</span> Renews monthly until you cancel. Cancel anytime.</p>
+          <a href="https://app.forkjury.com/register.html?plan=pro" class="plan-btn">Subscribe to Pro &rarr;</a>
+          <p class="plan-note"><span style="color:var(--green)">&#10003;</span> Renews monthly until you cancel. Cancel anytime.</p>
         </div>
 
         <!-- BUSINESS -->
-        <div style="background:var(--bg);padding:2.5rem 2rem;display:flex;flex-direction:column;position:relative">
-          <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1.25rem">Business</div>
-          <div style="font-family:'Fraunces',serif;font-size:56px;font-weight:700;line-height:1;letter-spacing:-3px;margin-bottom:0.25rem;color:var(--accent)"><sup style="font-size:22px;vertical-align:super">$</sup>69</div>
-          <div style="font-size:12px;color:var(--text-secondary);margin-bottom:2rem">per month</div>
-          <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:2rem;flex:1">
+        <div class="plan">
+          <h3 class="plan-name"><span class="plan-emoji" aria-hidden="true">💎</span>Business</h3>
+          <div class="plan-price"><sup>$</sup>69</div>
+          <div class="plan-per">per month</div>
+          <div class="plan-features">
             <div class="pricing-feature">Everything in Pro</div>
             <div class="pricing-feature">Autopilot: responds, you approve with one tap</div>
             <div class="pricing-feature">Optional auto-reply to your 4 and 5 star Google reviews and your positive Facebook recommendations (each off until you turn it on)</div>
@@ -884,10 +733,10 @@
             <div class="pricing-feature">Negative review alerts by SMS</div>
             <div class="pricing-feature">Monthly reputation report (PDF)</div>
             <div class="pricing-feature">Competitor comparison for nearby restaurants</div>
-            <div class="pricing-feature" style="background:rgba(232,98,10,0.1);border-radius:5px;padding:5px 8px;margin:0 -8px"><strong style="color:var(--accent)">Direct line to the founder.</strong> No tickets, no reps. Guaranteed reply within 24 hours.</div>
+            <div class="pricing-feature founder"><span><strong>Direct line to the founder.</strong> No tickets, no reps. Guaranteed reply within 24 hours.</span></div>
           </div>
-          <a href="https://app.forkjury.com/register.html?plan=business" style="display:block;text-align:center;padding:11px;border-radius:6px;font-size:13px;font-weight:500;background:var(--accent);color:#fff;box-shadow:0 0 0 1px rgba(232,98,10,0.5),0 4px 16px rgba(232,98,10,0.3);transition:background 0.15s" onmouseover="this.style.background='var(--accent-hover)'" onmouseout="this.style.background='var(--accent)'">Subscribe to Business &rarr;</a>
-          <p style="font-size:12px;color:var(--text-secondary);text-align:center;margin-top:0.75rem"><span style="color:var(--green)">&#10003;</span> Renews monthly until you cancel. Cancel anytime.</p>
+          <a href="https://app.forkjury.com/register.html?plan=business" class="plan-btn">Subscribe to Business &rarr;</a>
+          <p class="plan-note"><span style="color:var(--green)">&#10003;</span> Renews monthly until you cancel. Cancel anytime.</p>
         </div>
 
       </div>
@@ -895,29 +744,29 @@
   </div>
 
   <!-- FAQ -->
-  <div class="faq-section" style="background:var(--bg);padding:3rem 1.5rem 4rem">
-  <div style="max-width:700px;margin:0 auto">
-    <h3 style="font-family:'Fraunces',serif;font-size:22px;text-align:center;margin-bottom:2rem">Common questions</h3>
-    <div style="display:flex;flex-direction:column;gap:1.5rem">
-      <div style="border-bottom:1px solid var(--border);padding-bottom:1.5rem">
-        <p style="font-size:14px;font-weight:600;margin-bottom:0.5rem">What happens after my 30-day free trial?</p>
-        <p style="font-size:13px;color:var(--text-secondary);font-weight:300;line-height:1.6;margin:0">If you don't subscribe, your account is paused until you choose a plan. After 7 days we disconnect Google and Facebook and delete the reviews imported from them. Reviews you added by hand stay.</p>
+  <div class="faq-section">
+  <div class="faq-inner">
+    <h3 class="faq-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Common questions</h3>
+    <div class="faq-list">
+      <div class="faq-item">
+        <p class="faq-q"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22"/><path d="M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></svg>What happens after my 30-day free trial?</p>
+        <p class="faq-a">If you don't subscribe, your account is paused until you choose a plan. After 7 days we disconnect Google and Facebook and delete the reviews imported from them. Reviews you added by hand stay.</p>
       </div>
-      <div style="border-bottom:1px solid var(--border);padding-bottom:1.5rem">
-        <p style="font-size:14px;font-weight:600;margin-bottom:0.5rem">Will I be charged automatically after the trial?</p>
-        <p style="font-size:13px;color:var(--text-secondary);font-weight:300;line-height:1.6;margin:0">No, you're never charged without actively choosing and confirming a paid plan.</p>
+      <div class="faq-item">
+        <p class="faq-q"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Will I be charged automatically after the trial?</p>
+        <p class="faq-a">No, you're never charged without actively choosing and confirming a paid plan.</p>
       </div>
-      <div style="border-bottom:1px solid var(--border);padding-bottom:1.5rem">
-        <p style="font-size:14px;font-weight:600;margin-bottom:0.5rem">Can I change plans later?</p>
-        <p style="font-size:13px;color:var(--text-secondary);font-weight:300;line-height:1.6;margin:0">Yes, you can upgrade or downgrade anytime, right from your account.</p>
+      <div class="faq-item">
+        <p class="faq-q"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>Can I change plans later?</p>
+        <p class="faq-a">Yes, you can upgrade or downgrade anytime, right from your account.</p>
       </div>
-      <div style="border-bottom:1px solid var(--border);padding-bottom:1.5rem">
-        <p style="font-size:14px;font-weight:600;margin-bottom:0.5rem">How do I cancel my subscription?</p>
-        <p style="font-size:13px;color:var(--text-secondary);font-weight:300;line-height:1.6;margin:0">Right from your account settings, anytime, no calls or emails needed. You'll keep access until the end of your billing period.</p>
+      <div class="faq-item">
+        <p class="faq-q"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg>How do I cancel my subscription?</p>
+        <p class="faq-a">Right from your account settings, anytime, no calls or emails needed. You'll keep access until the end of your billing period.</p>
       </div>
-      <div>
-        <p style="font-size:14px;font-weight:600;margin-bottom:0.5rem">Need help getting started?</p>
-        <p style="font-size:13px;color:var(--text-secondary);font-weight:300;line-height:1.6;margin:0">Email us anytime at info@forkjury.com and we'll help you get set up.</p>
+      <div class="faq-item">
+        <p class="faq-q"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M4.9 4.9l4.3 4.3M14.8 14.8l4.3 4.3M14.8 9.2l4.3-4.3M4.9 19.1l4.3-4.3"/></svg>Need help getting started?</p>
+        <p class="faq-a">Email us anytime at info@forkjury.com and we'll help you get set up.</p>
       </div>
     </div>
   </div>
@@ -925,12 +774,12 @@
 
   <!-- FINAL CTA -->
   <div class="final-section" id="register">
-    <span class="final-eyebrow">Get started</span>
-    <h2 class="final-title">Ready to take control of your reviews?</h2>
+    <span class="kicker">Get started</span>
+    <h2 class="final-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></svg>Ready to take control of your reviews?</h2>
     <p class="final-sub">Pick your plan above, or start with a 30 day free trial on Starter.</p>
     <div class="final-notes">
-      <span class="final-note"><span style="color:var(--green)">&#10003;</span> No credit card</span>
-      <span class="final-note"><span style="color:var(--green)">&#10003;</span> Cancel anytime</span>
+      <span class="final-note"><span class="tick">&#10003;</span> No credit card</span>
+      <span class="final-note"><span class="tick">&#10003;</span> Cancel anytime</span>
     </div>
   </div>
 
@@ -942,7 +791,7 @@
       <span class="footer-badge">&#128737;&#65039; Your data is private</span>
     </div>
     <div style="margin-bottom:0.5rem">
-      &copy; 2026 <span style="color:var(--text);font-weight:600">ForkJury&trade;</span>. Review management for restaurants <span class="footer-dot">&middot;</span> <a href="https://www.forkjury.com">forkjury.com</a><span class="footer-privacy-links"> <span class="footer-dot footer-dot-lead">&middot;</span> <a href="privacy.html" style="color:var(--text-secondary)">Privacy Policy</a> <span class="footer-dot">&middot;</span> <a href="terms.html" style="color:var(--text-secondary)">Terms of Service</a> <span class="footer-dot">&middot;</span> <a href="https://support.google.com/business/answer/7163406" target="_blank" rel="noopener" style="color:var(--text-secondary)">Google: working with third parties</a></span>
+      &copy; <span class="yr">2026</span> <span style="color:var(--text);font-weight:600">ForkJury&trade;</span>. Review management for restaurants <span class="footer-dot">&middot;</span> <a href="https://www.forkjury.com">forkjury.com</a><span class="footer-privacy-links"> <span class="footer-dot footer-dot-lead">&middot;</span> <a href="privacy.html" style="color:var(--text-secondary)">Privacy Policy</a> <span class="footer-dot">&middot;</span> <a href="terms.html" style="color:var(--text-secondary)">Terms of Service</a> <span class="footer-dot">&middot;</span> <a href="https://support.google.com/business/answer/7163406" target="_blank" rel="noopener" style="color:var(--text-secondary)">Google: working with third parties</a></span>
     </div>
     <div style="font-size:11px;color:var(--text-secondary);margin-top:1.25rem">All rights reserved <span class="footer-dot">&middot;</span> Built for independent restaurant owners</div>
   </footer>
@@ -981,5 +830,6 @@
   </script>
 
 
+<script>Array.prototype.forEach.call(document.querySelectorAll('.yr'), function (e) { e.textContent = new Date().getFullYear(); });</script>
 </body>
 </html>
